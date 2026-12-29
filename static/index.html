@@ -161,6 +161,17 @@ legend{font-weight:600;color:var(--leaf);padding:0 6px}
 </main>
 <footer><div>Advice on this site is for guidance only. Confirm with your local KVK or agriculture officer.</div></footer>
 <script>
+// If the server is waking up or restarting, wait and try again
+const busy = 'The server is waking up. Please try again in a minute.';
+async function api(url, options, tries = 3) {
+  try {
+    const r = await fetch(url, options);
+    if ((r.headers.get('content-type') || '').includes('application/json')) return r;
+  } catch {}
+  if (tries <= 1) throw new Error(busy);
+  await new Promise(done => setTimeout(done, 8000));
+  return api(url, options, tries - 1);
+}
 const $ = id => document.getElementById(id);
 $('leaf').onchange = async e => {
   const f = e.target.files[0];
@@ -171,7 +182,7 @@ $('leaf').onchange = async e => {
   if (!f) return;
   $('preview').src = URL.createObjectURL(f);
   try {
-    const r = await fetch('/api/leaf', {method:'POST', headers:{'Content-Type':'application/octet-stream'}, body:f});
+    const r = await api('/api/leaf', {method:'POST', headers:{'Content-Type':'application/octet-stream'}, body:f});
     const d = await r.json();
     if (!r.ok) throw new Error(d.detail);
     $('health').dataset.state = d.status === 'Healthy' ? 'good' : d.status === 'Not sure' ? 'unsure' : 'bad';
@@ -208,7 +219,7 @@ $('soil').onsubmit = async e => {
   new FormData(e.target).forEach((v, k) => { if (v !== '') body[k] = Number(v); });
   $('result').textContent = 'Checking…';
   try {
-    const r = await fetch('/api/recommend', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)});
+    const r = await api('/api/recommend', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)});
     const data = await r.json();
     if (!r.ok) throw new Error(typeof data.detail === 'string' ? data.detail : 'Check the values you entered.');
     $('result').innerHTML = data.map((c, i) => `<div class="crop${i ? '' : ' top'}">
@@ -236,7 +247,7 @@ function show() {
       <a href="${s.url}" target="_blank" rel="noopener">Visit official site</a></article>`).join('');
 }
 $('state').onchange = $('crop').onchange = $('land').oninput = show;
-fetch('/api/schemes').then(r => r.json()).then(d => { all = d; show(); })
+api('/api/schemes').then(r => r.json()).then(d => { all = d; show(); })
   .catch(() => $('schemes').textContent = 'Could not load schemes. Start the server and reload.');
 </script>
 <script>

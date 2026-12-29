@@ -75,7 +75,8 @@ const WORDS = {
 "No voice for this language is installed on this device.":["इस भाषा की आवाज़ इस डिवाइस पर नहीं है।","या भाषेचा आवाज या उपकरणावर नाही."],
 "Your details":["आपकी जानकारी","तुमची माहिती"],
 "Schemes found:":["मिली योजनाएँ:","सापडलेल्या योजना:"],
-"Visit official site":["आधिकारिक साइट खोलें","अधिकृत संकेतस्थळ पहा"]
+"Visit official site":["आधिकारिक साइट खोलें","अधिकृत संकेतस्थळ पहा"],
+"The server is waking up. Please try again in a minute.":["सर्वर चालू हो रहा है। कृपया एक मिनट बाद फिर कोशिश करें।","सर्व्हर सुरू होत आहे. कृपया एका मिनिटाने पुन्हा प्रयत्न करा."]
 };
 const CROPS = "Cotton:कपास:कापूस,Soybean:सोयाबीन:सोयाबीन,Rice:धान:भात,Maize:मक्का:मका,Potato:आलू:बटाटा,Bell pepper:शिमला मिर्च:ढोबळी मिरची,Other crop:अन्य फसल:इतर पीक,rice:धान:भात,maize:मक्का:मका,chickpea:चना:हरभरा,kidneybeans:राजमा:राजमा,pigeonpeas:अरहर:तूर,mothbeans:मोठ:मटकी,mungbean:मूँग:मूग,blackgram:उड़द:उडीद,lentil:मसूर:मसूर,pomegranate:अनार:डाळिंब,banana:केला:केळी,mango:आम:आंबा,grapes:अंगूर:द्राक्षे,watermelon:तरबूज:कलिंगड,muskmelon:खरबूजा:खरबूज,apple:सेब:सफरचंद,orange:संतरा:संत्रे,papaya:पपीता:पपई,coconut:नारियल:नारळ,cotton:कपास:कापूस,jute:जूट:ताग,coffee:कॉफ़ी:कॉफी";
 CROPS.split(',').forEach(c => { const [en, hi, mr] = c.split(':'); WORDS[en] = [hi, mr]; });

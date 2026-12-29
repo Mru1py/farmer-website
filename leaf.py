@@ -1,6 +1,7 @@
 import base64
 import json
 import os
+import time
 import urllib.request
 from io import BytesIO
 from pathlib import Path
@@ -36,7 +37,7 @@ def report(result, source):
     return {"status": status, "treatment": treatment, "water": water, "nutrients": nutrients, "source": source}
 
 
-def ask_gemini(image, key):
+def ask_gemini(image, key, model):
     small = image.copy()
     small.thumbnail((1024, 1024))
     buf = BytesIO()
@@ -45,12 +46,11 @@ def ask_gemini(image, key):
                 {"text": PROMPT},
                 {"inline_data": {"mime_type": "image/jpeg", "data": base64.b64encode(buf.getvalue()).decode()}}]}],
             "generationConfig": {"responseMimeType": "application/json"}}
-    model = os.getenv("GEMINI_MODEL", "gemini-3.8-flash")
     req = urllib.request.Request(
         f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
         data=json.dumps(body).encode(),
         headers={"Content-Type": "application/json", "x-goog-api-key": key})
-    with urllib.request.urlopen(req, timeout=40) as r:
+    with urllib.request.urlopen(req, timeout=30) as r:
         parts = json.load(r)["candidates"][0]["content"]["parts"]
     return json.loads("".join(p.get("text", "") for p in parts))["result"]
 
@@ -88,10 +88,17 @@ def check_leaf(data: bytes = Body(media_type="application/octet-stream")):
         raise HTTPException(400, "That file is not a readable image.")
     key = os.getenv("GEMINI_API_KEY")
     if key:
-        try:
-            return report(ask_gemini(image, key), "Checked by online AI (Gemini).")
-        except Exception as err:
-            print("Gemini failed, using the offline model:", err)
+        main = os.getenv("GEMINI_MODEL", "gemini-3.8-flash")
+        # try the main model twice, then a lighter one, in case Google is busy
+        for attempt, model in enumerate([main, main, "gemini-3.5-flash-lite"]):
+            try:
+                return report(ask_gemini(image, key, model), "Checked by online AI (Gemini).")
+            except Exception as err:
+                print(f"Gemini failed ({model}): {err}", flush=True)
+                if attempt < 2:
+                    time.sleep(3)
     else:
-        print("GEMINI_API_KEY is not set, using the offline model.")
+        print("GEMINI_API_KEY is not set.", flush=True)
+    if not MODEL.exists():
+        raise HTTPException(503, "The online check is busy. Please try again in a minute.")
     return report(ask_local(image), "Checked by the offline model, which knows few crops.")
