@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+ml/leaf_data/
+ml/agriculture_dataset.csv
+models/
+*.zip
+.env

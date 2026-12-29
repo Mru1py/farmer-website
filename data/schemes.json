@@ -1,0 +1,7 @@
+[
+ {"name":"PM-KISAN","state":"All","about":"Income support for eligible landholding farmer families. Exclusions apply.","docs":"Aadhaar, land record, bank details","url":"https://pmkisan.gov.in"},
+ {"name":"PM Kisan Maandhan pension","state":"All","maxLand":2,"about":"Voluntary pension with monthly contributions: Rs 3,000 a month after age 60. Join between ages 18 and 40.","docs":"Aadhaar, bank details","url":"https://maandhan.in"},
+ {"name":"PMFBY crop insurance","state":"All","cropCheck":true,"about":"Insurance for notified crops in notified areas. Enrolment has a deadline each season.","docs":"Aadhaar, land record or tenancy proof, bank details, sowing details","url":"https://pmfby.gov.in"},
+ {"name":"Soil Health Card","state":"All","about":"Soil test results with nutrient advice.","docs":"Land details and a soil sample","url":"https://soilhealth.dac.gov.in"},
+ {"name":"MahaDBT farmer schemes","state":"Maharashtra","about":"Apply for Maharashtra agriculture benefits. Rules differ by scheme.","docs":"Aadhaar, land record, bank details","url":"https://mahadbt.maharashtra.gov.in"}
+]

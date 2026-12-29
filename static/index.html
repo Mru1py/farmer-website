@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Farmer help desk</title>
+<style>
+:root{--bg:#f3f7f1;--card:#fff;--ink:#17301f;--leaf:#1f6b3a;--soil:#7a4a24;--line:#cbd8c8}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+header{background:var(--leaf);color:#fff;padding:24px 16px;border-bottom:10px solid var(--soil)}
+header div,main{max-width:720px;margin:auto}
+h1{margin:0;font-size:1.8rem}
+main{padding:16px}
+section{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px;margin-bottom:16px}
+h2{margin-top:0;font-size:1.25rem}
+[hidden]{display:none!important}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.choices a{display:block;background:var(--card);border:1px solid var(--line);border-top:6px solid var(--leaf);border-radius:8px;padding:16px;text-decoration:none;color:var(--ink)}
+.choices a:hover,.choices a:focus-visible{border-color:var(--leaf);box-shadow:0 4px 12px #0002}
+.choices span{display:block;font-size:2rem}
+.choices b{display:block;font-size:1.15rem;margin:6px 0;color:var(--leaf)}
+.back{display:inline-block;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+input,select,button{font:inherit;width:100%;padding:10px;border:1px solid var(--line);border-radius:6px}
+button{background:var(--leaf);color:#fff;border:0;margin-top:12px;cursor:pointer}
+img{max-width:100%;max-height:260px;margin-top:12px}
+a{color:var(--leaf)}
+.pick{display:block;text-align:center;padding:10px;border:2px dashed var(--leaf);border-radius:6px;cursor:pointer}
+.pick input{position:absolute;opacity:0;width:1px}
+.pick:focus-within{outline:3px solid var(--soil)}
+
+body{background:#f6f8f5;font-family:"Segoe UI",system-ui,sans-serif;display:flex;flex-direction:column;min-height:100vh}
+header{background:#12432a;padding:14px 16px;border-bottom:3px solid #d9a441}
+header div,main,footer div{max-width:960px;width:100%;margin:auto}
+header h1{font-size:1.3rem}
+header select{width:auto;float:right;background:#fff;color:var(--ink)}
+main{padding:24px 16px;flex:1}
+section{border-radius:12px;padding:24px;box-shadow:0 1px 3px #0000000f}
+.hero{background:linear-gradient(135deg,#1f6b3a,#12432a);color:#fff;border:0;padding:40px 28px}
+.hero h2{font-size:2rem;line-height:1.3;margin:0 0 8px}
+.hero p{max-width:600px;margin:0}
+.choices{gap:16px}
+.choices a{border-top:1px solid var(--line);border-radius:12px;padding:24px;transition:transform .15s}
+.choices a:hover{transform:translateY(-3px)}
+.choices svg{width:44px;height:44px;padding:9px;border-radius:10px;background:#e6f0e3;fill:none;stroke:var(--leaf);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.choices b{margin-top:14px}
+.page:not(#home){max-width:720px;margin-inline:auto}
+button{font-weight:600}
+footer{padding:16px;border-top:1px solid var(--line);font-size:.85rem;color:#4b5f50}
+@media (prefers-reduced-motion:reduce){.choices a{transition:none}.choices a:hover{transform:none}}
+.hero{background:linear-gradient(90deg,#0d2f1ee6 35%,#0d2f1e33),url(images/banner.svg) center/cover;min-height:240px}
+.choices img{display:block;width:100%;height:140px;object-fit:cover;margin:0;border-radius:8px}
+#crop-health.page{max-width:960px}
+.health-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;align-items:start}
+#crop-health .pick{padding:20px;background:#eef5ea;font-weight:600;color:var(--leaf);border-radius:10px}
+#preview{display:block;width:100%;height:260px;object-fit:contain;background:#f0f2ef;border-radius:10px}
+#preview[hidden]{display:none}
+#health{border:1px solid var(--line);border-radius:10px;padding:16px;scroll-margin:16px;min-height:120px}
+#health h3{margin:0 0 12px;padding:10px 14px;border-radius:8px;background:#eef1ed}
+#health[data-state=good] h3{background:#dcefd9;color:#145226}
+#health[data-state=bad] h3{background:#fbe3dc;color:#8a2a12}
+#health[data-state=unsure] h3{background:#fdf0cc;color:#6b4e00}
+.advice{padding:10px 0;border-top:1px solid var(--line)}
+.advice b{display:block;color:var(--leaf)}
+.hint{font-size:.9rem;color:#4b5f50}
+#crop-advice.page{max-width:960px}
+fieldset{border:1px solid var(--line);border-radius:10px;padding:14px;margin:0 0 14px}
+legend{font-weight:600;color:var(--leaf);padding:0 6px}
+#soil button{margin-top:4px}
+#soil .ghost{background:transparent;color:var(--leaf);border:1px solid var(--leaf);margin-top:8px}
+#result{scroll-margin:16px}
+.crop{border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:10px}
+.crop.top{background:#e6f2e2;border-color:var(--leaf)}
+.crop small{display:block;color:var(--leaf);font-weight:600}
+.crop b{display:block;font-size:1.3rem;text-transform:capitalize}
+.crop meter{width:100%}
+.ghost{background:transparent;color:var(--leaf);border:1px solid var(--leaf);margin:0 0 10px}
+#welfare.page{max-width:960px}
+#schemes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.scheme{display:flex;flex-direction:column;border:1px solid var(--line);border-top:4px solid var(--leaf);border-radius:10px;padding:16px}
+.scheme h3{margin:0 0 6px;font-size:1.1rem}
+.scheme p{margin:0 0 10px}
+.scheme .note{background:#fdf0cc;border-radius:6px;padding:8px;font-size:.9rem}
+.scheme a{margin-top:auto;text-align:center;background:var(--leaf);color:#fff;border-radius:6px;padding:9px;text-decoration:none}
+</style>
+</head>
+<body>
+<header><div><select id="lang" aria-label="Language" style="width:auto;float:right"><option value="en">English</option><option value="hi">हिन्दी</option><option value="mr">मराठी</option></select><h1>Farmer help desk</h1>Check crop health, choose a crop, find schemes.</div></header>
+<main>
+<div class="page" id="home">
+<section class="hero">
+<h2>Better farming decisions, in one place</h2>
+<p>This website helps farmers check leaf health, choose a suitable crop and find government schemes. Select an option to begin.</p>
+</section>
+<nav class="choices">
+<a href="#crop-health"><img src="images/health.svg" alt=""><b>Crop health</b>Upload a leaf photo to see if it looks healthy.</a>
+<a href="#crop-advice"><img src="images/crop.svg" alt=""><b>Crop recommendation</b>Enter soil and weather details to see suitable crops.</a>
+<a href="#welfare"><img src="images/scheme.svg" alt=""><b>Welfare schemes</b>Find schemes by state, crop and land size.</a>
+</nav>
+</div>
+<section class="page" id="crop-health" hidden>
+<a class="back" href="#">← Back to home</a>
+<h2>Crop health</h2>
+<div class="health-grid">
+<div>
+<label class="pick">Choose leaf photo<input type="file" id="leaf" accept="image/*"></label>
+<img id="preview" alt="Selected leaf" hidden>
+<p class="hint">Use one leaf, good light and a plain background.</p>
+</div>
+<div>
+<button type="button" class="ghost speak" data-read="health" hidden>🔊 Read aloud</button>
+<p class="voice-note hint" hidden>No voice for this language is installed on this device.</p>
+<div id="health" aria-live="polite"><p class="hint">Your result will appear here.</p></div>
+</div>
+</div>
+<p class="hint">Upload a clear photo of one leaf. The result can be wrong, so confirm serious problems with your KVK.</p>
+</section>
+<section class="page" id="crop-advice" hidden>
+<a class="back" href="#">← Back to home</a>
+<h2>Crop recommendation</h2>
+<div class="health-grid">
+<form id="soil">
+<fieldset><legend>Soil test values</legend><p class="hint">N, P, K and pH are optional. Without them the result is less reliable.</p><div class="grid">
+<label>Nitrogen (N)<small>(optional)</small><input name="N" type="number" step="any" min="0" max="200"></label>
+<label>Phosphorus (P)<small>(optional)</small><input name="P" type="number" step="any" min="0" max="200"></label>
+<label>Potassium (K)<small>(optional)</small><input name="K" type="number" step="any" min="0" max="250"></label>
+<label>Soil pH<small>(optional)</small><input name="ph" type="number" step="any" min="0" max="14"></label>
+</div></fieldset>
+<fieldset><legend>Weather</legend><div class="grid">
+<label>Temperature (°C)<input name="temperature" type="number" step="any" min="0" max="55" required></label>
+<label>Humidity (%)<input name="humidity" type="number" step="any" min="0" max="100" required></label>
+<label>Rainfall (mm)<input name="rainfall" type="number" step="any" min="0" max="500" required></label>
+</div></fieldset>
+<button>Recommend crops</button>
+<button type="button" id="example" class="ghost">Fill example values</button>
+</form>
+<div>
+<button type="button" class="ghost speak" data-read="result" hidden>🔊 Read aloud</button>
+<p class="voice-note hint" hidden>No voice for this language is installed on this device.</p>
+<div id="result" aria-live="polite"><p class="hint">Suitable crops will appear here.</p></div>
+<p class="hint">The score shows how strongly the model matches your values. It does not predict yield or profit.</p>
+</div>
+</div>
+</section>
+<section class="page" id="welfare" hidden>
+<a class="back" href="#">← Back to home</a>
+<h2>Welfare schemes</h2>
+<fieldset><legend>Your details</legend><label>State<select id="state"><option value="Maharashtra">Maharashtra</option><option value="Other state">Other state</option></select></label>
+<div class="grid">
+<label>Crop<select id="crop"><option value="Cotton">Cotton</option><option value="Soybean">Soybean</option><option value="Rice">Rice</option><option value="Maize">Maize</option><option value="Potato">Potato</option><option value="Bell pepper">Bell pepper</option><option value="Other crop">Other crop</option></select></label>
+<label>Land (hectares; 1 ha = 2.47 acres)<input id="land" type="number" min="0" step="any"></label>
+</div>
+</fieldset>
+<p class="hint">Schemes found: <b id="count">0</b></p>
+<button type="button" class="ghost speak" data-read="schemes">🔊 Read aloud</button>
+<p class="voice-note hint" hidden>No voice for this language is installed on this device.</p>
+<div id="schemes" aria-live="polite"></div>
+<p>Check eligibility on the official site before applying.</p>
+</section>
+</main>
+<footer><div>Advice on this site is for guidance only. Confirm with your local KVK or agriculture officer.</div></footer>
+<script>
+const $ = id => document.getElementById(id);
+$('leaf').onchange = async e => {
+  const f = e.target.files[0];
+  $('preview').hidden = !f;
+  $('health').textContent = f ? 'Checking…' : '';
+  delete $('health').dataset.state;
+  document.querySelector('[data-read=health]').hidden = true;
+  if (!f) return;
+  $('preview').src = URL.createObjectURL(f);
+  try {
+    const r = await fetch('/api/leaf', {method:'POST', headers:{'Content-Type':'application/octet-stream'}, body:f});
+    const d = await r.json();
+    if (!r.ok) throw new Error(d.detail);
+    $('health').dataset.state = d.status === 'Healthy' ? 'good' : d.status === 'Not sure' ? 'unsure' : 'bad';
+    const rows = [['Treatment', d.treatment], ['Water', d.water], ['Nutrients', d.nutrients]];
+    $('health').innerHTML = `<h3>Conclusion: ${d.status}</h3>` + rows.filter(x => x[1])
+      .map(x => `<div class="advice"><b>${x[0]}:</b> ${x[1]}</div>`).join('') + `<p class="hint">${d.source}</p>`;
+    document.querySelector('[data-read=health]').hidden = false;
+    $('health').scrollIntoView({behavior:'smooth', block:'nearest'});
+  } catch (err) { $('health').textContent = 'Could not check the leaf. ' + err.message; }
+};
+$('example').onclick = () => {
+  const v = {N:90, P:42, K:43, ph:6.5, temperature:21, humidity:82, rainfall:203};
+  for (const k in v) $('soil').elements[k].value = v[k];
+};
+document.querySelectorAll('.speak').forEach(button => button.onclick = () => {
+  const synth = window.speechSynthesis;
+  const note = button.nextElementSibling;
+  if (!synth) return note.hidden = false;
+  if (synth.speaking) return synth.cancel();
+  const lang = $('lang').value;
+  const voices = synth.getVoices();
+  const voice = voices.find(v => v.lang.startsWith(lang));
+  note.hidden = !!voice || !voices.length;
+  if (!voice && voices.length) return;
+  const u = new SpeechSynthesisUtterance($(button.dataset.read).innerText);
+  u.lang = lang + '-IN';
+  if (voice) u.voice = voice;
+  synth.speak(u);
+});
+addEventListener('hashchange', () => window.speechSynthesis?.cancel());
+$('soil').onsubmit = async e => {
+  e.preventDefault();
+  const body = {};
+  new FormData(e.target).forEach((v, k) => { if (v !== '') body[k] = Number(v); });
+  $('result').textContent = 'Checking…';
+  try {
+    const r = await fetch('/api/recommend', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)});
+    const data = await r.json();
+    if (!r.ok) throw new Error(typeof data.detail === 'string' ? data.detail : 'Check the values you entered.');
+    $('result').innerHTML = data.map((c, i) => `<div class="crop${i ? '' : ' top'}">
+      ${i ? '' : '<small>Best match</small>'}<b>${c.crop}</b><span>model score ${c.score}%</span>
+      <meter min="0" max="100" value="${c.score}"></meter>
+      ${c.soil.map(x => `<div>${x[0]}: ${x[1]}</div>`).join('')}</div>`).join('');
+    if (data.some(c => c.soil.length)) $('result').innerHTML += '<p class="hint">Soil levels are compared with the training data. This is not a fertiliser dose. Ask your KVK for the dose.</p>';
+    document.querySelector('[data-read=result]').hidden = false;
+    $('result').scrollIntoView({behavior:'smooth', block:'nearest'});
+  } catch (err) { $('result').textContent = 'Could not get crops. ' + err.message; }
+};
+let all = [];
+function show() {
+  const land = parseFloat($('land').value);
+  const crop = $('crop').value;
+  const list = all
+    .filter(s => s.state === 'All' || s.state === $('state').value)
+    .filter(s => !s.maxLand || Number.isNaN(land) || land <= s.maxLand);
+  $('count').textContent = list.length;
+  $('schemes').innerHTML = list.map(s => `<article class="scheme">
+      <h3>${s.name}</h3>
+      <p>${s.about}${s.maxLand ? ` For land up to ${s.maxLand} ha.` : ''}</p>
+      ${s.cropCheck ? `<p class="note">Check that your crop (${crop}) is notified in your district this season.</p>` : ''}
+      <p class="hint">Usually needed: ${s.docs}</p>
+      <a href="${s.url}" target="_blank" rel="noopener">Visit official site</a></article>`).join('');
+}
+$('state').onchange = $('crop').onchange = $('land').oninput = show;
+fetch('/api/schemes').then(r => r.json()).then(d => { all = d; show(); })
+  .catch(() => $('schemes').textContent = 'Could not load schemes. Start the server and reload.');
+</script>
+<script>
+function route() {
+  const pages = document.querySelectorAll('.page');
+  const target = [...pages].find(p => '#' + p.id === location.hash) || document.getElementById('home');
+  pages.forEach(p => p.hidden = p !== target);
+  scrollTo(0, 0);
+}
+addEventListener('hashchange', route);
+route();
+</script>
+<script src="i18n.js"></script>
+</body>
+</html>
